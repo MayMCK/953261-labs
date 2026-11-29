@@ -134,7 +134,6 @@ export function namesByCategory(menu) {
 export function cheapDrinks(menu, maxPrice){
   //returns list of drinks cheaper than maxPrice baht.
 const allDrinks = menu.filter((items)=>items.category==="drink").filter((items)=>items.price<=maxPrice);
-console.log(allDrinks);
 allDrinks.sort((a,b)=>a.price-b.price);
 return allDrinks.map((item)=>item.name);
 }
