@@ -98,10 +98,34 @@ export function averageOrder(orders, menu) {
 // Task 9 — return the NAME of the item with the highest total quantity sold.
 export function bestSeller(orders, menu) {
   // TODO
-}
+    const qtyById = orders.reduce((acc, order) => {
+    (order.items || []).reduce((_, item) => {
+      acc[item.menuId] = (acc[item.menuId] || 0) + item.qty;
+      return acc;
+    }, acc);
+    return acc;
+  }, {});
+  const sortedIds = Object.keys(qtyById).sort((a, b) => qtyById[b] - qtyById[a]);
+  const topId = sortedIds[0];
+/*OBject.keys(qtyById) takes an object, and returns an array of  
+its property names (property names are keys, the qty are the values)
+(in this casem keys: D01, F01.. qty: 7, 3...)
+Then, the .sort will sort the array by qty.*/
+  const matchedItem = menu.find((item) => item.id === topId);
+  return matchedItem ? matchedItem.name : null;
+  
+   }
 
 // Task 10 — group item names by category:
 // { drink: ["Thai Iced Tea", ...], food: [...], dessert: [...] }
 export function namesByCategory(menu) {
   // TODO
+  return menu.reduce((grouped, item) => {
+    const category = item.category;
+    if (!grouped[category]) {
+      grouped[category] = [];
+    }
+    grouped[category].push(item.name);
+    return grouped;
+  }, {});
 }
