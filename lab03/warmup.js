@@ -37,16 +37,18 @@ function drinkName(drink) {
 
 // ---------- Bug 4: no plan for errors ----------
 async function safeBrew(drink) {
-  const order = await brew(drink);
+  try{
+  const order = await brew(drink)
   return `${order.drink} is ready`;
+} catch(err) { return `Sorry, ${drink} is not available`;
+}
 }
 
 // ---------- Bug 5: one at a time ----------
 async function brewAll(drinks) {
-  const orders = [];
-  for (const drink of drinks) {
-    orders.push(await brew(drink));
-  }
+  const orders = await Promise.all(
+    drinks.map((d)=>brew(d))
+  );
   return orders;
 }
 
