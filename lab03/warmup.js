@@ -18,20 +18,21 @@ async function brew(drink) {
 
 // ---------- Bug 1: JSON is text ----------
 function countItems(text) {
-  return text.length;
+  return JSON.parse(text).length;
 }
 
 // ---------- Bug 2: a Promise is not the value ----------
 async function getPrice(id) {
-  const item = findItemSlow(id);
+  const item = await findItemSlow(id);
   return item.price;
 }
 
 // ---------- Bug 3: .then without return (Q6 again) ----------
 function drinkName(drink) {
-  return brew(drink).then((order) => {
-    order.drink.toUpperCase();
-  });
+  return brew(drink)
+  .then((order) => {
+    return order.drink.toUpperCase();
+  })
 }
 
 // ---------- Bug 4: no plan for errors ----------
