@@ -16,12 +16,27 @@ export function escapeHtml(text) {
 //   sold out: class "card sold-out" and the text "50 THB · sold out"
 export function menuCard(item) {
   // TODO Task 5
+  let sold_out="";
+  let priceUnavailable="";
+  if(!item.available){
+    sold_out=" sold-out";
+    priceUnavailable=" · sold out";
+  }
+
+  return `<li class="card${sold_out}" data-id="${item.id}">
+  <h3>${escapeHtml(item.name)}</h3>
+  <p>${item.price} THB${priceUnavailable}</p>
+  </li>`;
 }
 
 // Task 6 — all cards as ONE string. An empty array gives <li class="empty">No items found</li>
 //   Hint: map, then join. Which separator?
 export function menuList(items) {
   // TODO Task 6
+  let list;
+  if(items.map(menuCard).length==""){return `<li class="empty">No items found</li>`}
+  list = items.map(menuCard).join("");
+  return list;
 }
 
 // Task 7 — "all" returns the whole menu; "drink", "food" or "dessert" returns only that category.
