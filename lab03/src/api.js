@@ -19,15 +19,13 @@ return await res.json();
 //   Hint: one line that uses getJSON and a template literal: `${base}/api/menu`
 export async function getMenu(base = "") {
   // TODO Task 2
-  const menu = getJSON(`${base}/api/menu`);
-  return menu;
+  return await getJSON(`${base}/api/menu`);
 }
 
 // Task 3 — one item: GET /api/menu/<id>   (an unknown id throws "HTTP 404")
 export async function getItem(id, base = "") {
   // TODO Task 3
-  const item = getJSON(`${base}/api/menu/${id}`);
-  return item;
+  return await getJSON(`${base}/api/menu/${id}`);
 }
 
 // Task 4 — the shop (GET /api/shop) AND the menu, fetched at the same time with Promise.all.

@@ -34,7 +34,7 @@ export function menuCard(item) {
 export function menuList(items) {
   // TODO Task 6
   let list;
-  if(items.map(menuCard).length==""){return `<li class="empty">No items found</li>`}
+  if(items.map(menuCard).length===0){return `<li class="empty">No items found</li>`}
   list = items.map(menuCard).join("");
   return list;
 }

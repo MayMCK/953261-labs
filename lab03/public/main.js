@@ -21,26 +21,45 @@ function showMenu(category) {
 
 async function start() {
   // TODO 1 — put "Loading menu…" in the status element (textContent)
-
+    status.textContent = "Loading menu...";
   try {
     // TODO 2 — await getPageData(), then:
     //   · shop name → shopName,  "Nimman, Chiang Mai · open 08:00–18:00 · <message>" → shopInfo
     //   · save data.menu in the variable menu, call showMenu("all"), and clear the status text
-
+const data = await getPageData();
+    shopName.textContent = data.shop.name;
+    shopInfo.textContent = `${data.shop.branch} · open ${data.shop.opens}–${data.shop.closes} · ${data.shop.message}`;
+    menu = data.menu;
+    showMenu("all");
+    status.textContent = "";
   } catch (err) {
     // TODO 3 — show "Sorry, the menu could not be loaded (HTTP 500). Please try again later."
     //   in the status element, and add the class "error" to it (classList.add)
     //   Test it with:  npm run broken
-
+    status.textContent = `Sorry, the menu could not be loaded (HTTP 500). Please try again later.`;
+    status.classList.add("error");
   }
 }
 
 // TODO 4 — for every button: when it is clicked, showMenu(button.dataset.category)
 //   Extra: move the "active" class to the clicked button.
-
+buttons.forEach((button)=>{
+  button.addEventListener("click",()=>{
+    showMenu(button.dataset.category);
+    buttons.forEach((btn)=>{btn.classList.remove("active");})
+    button.classList.add("active");
+  })
+});
 
 // TODO 5 (Part D, solo) — the weather box: await getWeather() and put one line of text in #weather.
 //   If it fails (no internet), show "Weather is not available right now." — the menu must still work.
-
-
+  async function showWeather(){
+    try{
+      const {temperature, humidity, time}= await getWeather();
+      weather.textContent=`Temperature: ${temperature}°C | Humidity: ${humidity} | Current time: ${time}`;
+    } catch(err){
+      weather.textContent="Weather is not available right now."
+    }
+  }
+  showWeather();
 start();
